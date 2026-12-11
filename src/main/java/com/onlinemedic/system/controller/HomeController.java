@@ -12,4 +12,13 @@ public class HomeController {
         return "index";
 
     }
+    @GetMapping("/patient/dashboard")
+    public String patientDashboard() {
+        return "patient-dashboard";
+    }
+
+    @GetMapping("/doctor/dashboard")
+    public String doctorDashboard() {
+        return "doctor-dashboard";
+    }
 }
