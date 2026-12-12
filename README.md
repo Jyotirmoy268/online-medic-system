@@ -128,8 +128,7 @@ Profile photos are stored locally in the uploads directory.
 
 B.Tech in Information Technology
 
-- Email: YOUR_GMAIL
-- GitHub: YOUR_GITHUB_PROFILE
+- Email: jyotirmoychatterjee268@gmail.com
 
 ## Disclaimer
 
