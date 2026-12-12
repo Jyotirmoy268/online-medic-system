@@ -14,6 +14,14 @@
 <div  class="table-wrapper">
     <h1>Registered Patients</h1>
 
+    <p class="success-message">
+        <c:out value="${successMessage}"/>
+    </p>
+
+    <p class="error-message">
+        <c:out value="${errorMessage}"/>
+    </p>
+
     <table border="1" cellpadding="10">
 
         <tr>
@@ -41,11 +49,14 @@
                        method="post"
                        style="display:inline;">
 
-                       <button type="submit"
-                              onclick="return confirm('Are you sure you want to delete this patient?')">
+                    <input type="hidden" name="csrfToken"
+                    value="${sessionScope.csrfToken}">
+
+                    <button type="submit"
+                             onclick="return confirm('Are you sure you want to delete this patient?')">
                          Delete
-                       </button>
-                  </form>
+                    </button>
+                 </form>
                 </td>
                 <td>
                     <a href="/patients/view/${patient.patientId}">View</a>
@@ -56,9 +67,16 @@
 
     </table>
 
-    <br>
 
-    <a href="/">Back to Home</a>
+    <br>
+    <a href="/admin/dashboard" class="btn">
+        Back to Dashboard
+    </a> &nbsp;
+
+    <a href="/" class="btn">
+      Back to Home
+    </a>
+
 
 </div>
 

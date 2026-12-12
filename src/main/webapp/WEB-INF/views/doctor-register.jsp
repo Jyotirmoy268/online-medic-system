@@ -24,6 +24,9 @@
 
         <form action="/doctor/register" method="post">
 
+        <input type="hidden" name="csrfToken"
+        value="${sessionScope.csrfToken}">
+
             <div class="form-grid">
 
                 <div class="form-group">
@@ -75,7 +78,6 @@
                            placeholder="Enter experience"
                            value="<c:out value='${doctor.experience}'/>">
                 </div>
-
             </div>
 
             <h3 class="section-title">Clinic Location</h3>
@@ -107,10 +109,36 @@
                 <span class="error-message">${stateError}</span>
             </div>
 
+            <h3 class="section-title">Account Security</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Password:</label>
+
+                    <input type="password" name="password"
+                        placeholder="Enter password"
+                        autocomplete="new-password"
+                        required>
+
+                        <span class="error-message">${passwordError}</span>
+                </div>
+
+                <div class="form-group">
+                     <label>Confirm Password:</label>
+
+                    <input type="password" name="confirmPassword"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    required>
+
+                    <span class="error-message">${confirmPasswordError}</span>
+                </div>
+            </div>
+
             <button type="submit" class="btn register-btn">
                 Register Doctor
             </button>
-
         </form>
 
         <a href="/" class="back-link">Back to Home</a>

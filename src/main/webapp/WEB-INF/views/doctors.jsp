@@ -15,6 +15,14 @@
 
     <h1>Registered Doctors</h1>
 
+    <p class="success-message">
+        <c:out value="${successMessage}"/>
+    </p>
+
+    <p class="error-message">
+        <c:out value="${errorMessage}"/>
+    </p>
+
     <table border="1" cellpadding="10">
 
         <tr>
@@ -60,6 +68,9 @@
                     <form action="/doctors/delete/${doctor.doctorId}"
                           method="post" style="display:inline;">
 
+                          <input type="hidden" name="csrfToken"
+                                  value="${sessionScope.csrfToken}">
+
                         <button type="submit"
                                 onclick="return confirm('Are you sure you want to delete this doctor?')">
                             Delete
@@ -74,8 +85,14 @@
     </table>
 
     <br>
+    <a href="/admin/dashboard" class="btn">
+        Back to Dashboard
+    </a> &nbsp;
 
-    <a href="/">Back to Home</a>
+    <a href="/" class="btn">
+            Back to Home
+        </a>
+
 
 </div>
 

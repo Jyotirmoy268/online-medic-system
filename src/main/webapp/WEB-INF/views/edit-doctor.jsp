@@ -24,6 +24,9 @@
 
         <form action="/doctors/update" method="post">
 
+        <input type="hidden" name="csrfToken"
+        value="${sessionScope.csrfToken}">
+
             <input type="hidden" name="doctorId"
                    value="${doctor.doctorId}">
 

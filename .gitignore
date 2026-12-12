@@ -31,3 +31,6 @@ application-local.properties
 # Temporary files
 *.tmp
 *.bak
+
+#uploads ->This prevents personal profile photos from being uploaded to GitHub.
+/uploads/

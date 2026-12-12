@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import org.springframework.web.bind.annotation.RequestParam;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
 import com.onlinemedic.system.entity.Patient;
 import com.onlinemedic.system.service.PatientService;
 
@@ -32,6 +36,7 @@ public class PatientController {
     public String registerPatient(
             @Valid @ModelAttribute Patient patient,
             BindingResult result,
+            @RequestParam(defaultValue = "") String confirmPassword,
             Model model,
             RedirectAttributes redirectAttributes) { //It allows us to pass data from one request to another during a redirect.
 
@@ -48,6 +53,24 @@ public class PatientController {
             model.addAttribute("phoneError",
                     result.getFieldError("phone") != null
                             ? result.getFieldError("phone").getDefaultMessage() : null);
+
+            return "register";
+        }
+
+        String password = patient.getPassword();
+
+        if (password == null || password.isBlank()
+                || password.length() < 8) {
+
+            model.addAttribute("passwordError",
+                    "Password must contain at least 8 characters!");
+
+            return "register";
+        }
+        if (!password.equals(confirmPassword)) {
+
+            model.addAttribute("confirmPasswordError",
+                    "Passwords do not match!");
 
             return "register";
         }
@@ -161,5 +184,48 @@ public class PatientController {
         model.addAttribute("patient", patient);
 
         return "patient-details";
+    }
+
+    // login
+    @GetMapping("/patient/login")
+    public String showPatientLoginPage() {
+
+        return "patient-login";
+    }
+
+    // login validation
+    @PostMapping("/patient/login")
+    public String loginPatient(
+            @RequestParam String email,
+            @RequestParam String password,
+            Model model,
+            HttpServletRequest request) {
+
+        Patient patient = patientService.loginPatient(
+                email.trim(), password
+        );
+
+        if (patient == null) {
+
+            model.addAttribute("loginError",
+                    "Invalid email or password!");
+
+            model.addAttribute("email", email);
+
+            return "patient-login";
+        }
+
+        HttpSession oldSession = request.getSession(false);
+
+        if (oldSession != null) {
+            oldSession.invalidate();
+        }
+
+        HttpSession session = request.getSession();
+
+        session.setAttribute("userId", patient.getPatientId());
+        session.setAttribute("role", "PATIENT");
+
+        return "redirect:/patient/dashboard";
     }
 }

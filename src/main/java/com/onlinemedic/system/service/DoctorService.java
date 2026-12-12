@@ -7,18 +7,30 @@ import org.springframework.stereotype.Service;
 
 import com.onlinemedic.system.entity.Doctor;
 import com.onlinemedic.system.repository.DoctorRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
 public class DoctorService {
 
     private final DoctorRepository doctorRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public DoctorService(DoctorRepository doctorRepository) {
+    public DoctorService(
+            DoctorRepository doctorRepository,
+            PasswordEncoder passwordEncoder) {
+
         this.doctorRepository = doctorRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     // Register doctor
     public Doctor saveDoctor(Doctor doctor) {
+
+        String hashedPassword =
+                passwordEncoder.encode(doctor.getPassword());
+
+        doctor.setPassword(hashedPassword);
+
         return doctorRepository.save(doctor);
     }
 
@@ -34,7 +46,22 @@ public class DoctorService {
 
     // Update doctor
     public Doctor updateDoctor(Doctor doctor) {
-        return doctorRepository.save(doctor);
+
+        Doctor existingDoctor = doctorRepository
+                .findById(doctor.getDoctorId())
+                .orElseThrow();
+
+        existingDoctor.setName(doctor.getName());
+        existingDoctor.setEmail(doctor.getEmail());
+        existingDoctor.setPhone(doctor.getPhone());
+        existingDoctor.setSpecialization(doctor.getSpecialization());
+        existingDoctor.setQualification(doctor.getQualification());
+        existingDoctor.setExperience(doctor.getExperience());
+        existingDoctor.setCity(doctor.getCity());
+        existingDoctor.setDistrict(doctor.getDistrict());
+        existingDoctor.setState(doctor.getState());
+
+        return doctorRepository.save(existingDoctor);
     }
 
     // Delete doctor
@@ -69,5 +96,35 @@ public class DoctorService {
                 district.trim(),
                 state.trim()
         );
+    }
+
+    // login module
+    public Doctor loginDoctor(String email, String password) {
+
+        Doctor doctor = doctorRepository.findByEmail(email);
+
+        if (doctor == null || doctor.getPassword() == null) {
+
+            return null;
+        }
+
+        if (passwordEncoder.matches(password, doctor.getPassword())) {
+
+            return doctor;
+        }
+
+        return null;
+    }
+
+    public void updatePhoto(Long id, String photo) {
+
+        Doctor doctor = getDoctorById(id);
+
+        if (doctor != null) {
+
+            doctor.setPhoto(photo);
+
+            doctorRepository.save(doctor);
+        }
     }
 }

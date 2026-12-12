@@ -13,6 +13,8 @@ public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
     boolean existsByEmailAndDoctorIdNot(String email, Long doctorId);
 
+    Doctor findByEmail(String email);
+
     @Query(value = """
        SELECT d FROM Doctor d
        WHERE (:name = '' OR LOWER(d.name)

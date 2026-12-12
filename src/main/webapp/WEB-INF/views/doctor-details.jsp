@@ -18,6 +18,30 @@
 
         <h1>Doctor Details</h1>
 
+        <div class="profile-photo-container">
+
+            <c:choose>
+
+                <c:when test="${not empty doctor.photo}">
+
+                    <img src="/doctor/photo/${doctor.doctorId}"
+                         class="profile-photo"
+                         alt="Doctor Photo">
+
+                </c:when>
+
+                <c:otherwise>
+
+                    <div class="default-avatar">
+                        &#128100;
+                    </div>
+
+                </c:otherwise>
+
+            </c:choose>
+
+        </div>
+
         <p class="details-subtitle">
             Professional information
         </p>
@@ -73,6 +97,11 @@
             <label>State</label>
             <p><c:out value="${doctor.state}"/></p>
         </div>
+
+        <a href="/patient/availability/${doctor.doctorId}"
+           class="btn details-btn">
+            Check Availability
+        </a>
 
         <a href="/doctors/search" class="btn details-btn">
             Back to Doctors

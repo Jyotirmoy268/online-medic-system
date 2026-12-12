@@ -1,0 +1,291 @@
+/* General */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f8fc;
+    color: #263238;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* Navigation Bar */
+
+.navbar {
+    background-color: #075e68;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #a7e8df;
+}
+
+
+/* Hero Section */
+
+.hero {
+    min-height: 450px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(5, 45, 55, 0.90),
+            rgba(5, 45, 55, 0.25)
+        ),
+        url('/images/hospital.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin: 15px 0;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background-color: #087f8c;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 5px;
+    margin: 8px 0;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background-color: #075e68;
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid white;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 5px;
+    margin: 8px 5px;
+}
+
+.btn-outline:hover {
+    background-color: white;
+    color: #075e68;
+}
+
+
+/* Sections */
+
+.section {
+    padding: 45px 7%;
+    text-align: center;
+}
+
+.section-title {
+    color: #075e68;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #607078;
+    margin-bottom: 30px;
+}
+
+.account-section {
+    background-color: #eaf3f5;
+}
+
+
+/* Cards */
+
+.role-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.role-card {
+    background-color: white;
+    width: 300px;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #e1e8ed;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.2s;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+}
+
+.role-card h2 {
+    color: #075e68;
+    font-size: 22px;
+}
+
+.role-card p {
+    color: #607078;
+    line-height: 1.6;
+    min-height: 50px;
+}
+
+.card-icon {
+    font-size: 42px;
+}
+
+.role-card .btn {
+    display: block;
+}
+
+.secondary-link {
+    display: block;
+    color: #087f8c;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.secondary-link:hover {
+    text-decoration: underline;
+}
+
+
+/* Success Message */
+
+.success-message {
+    background-color: #e0f5e5;
+    color: green;
+    padding: 12px;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* Footer */
+
+footer {
+    background-color: #073d47;
+    color: white;
+    padding: 40px 7% 15px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-box {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-box p {
+    color: #c9e3e5;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.footer-box a {
+    display: block;
+    color: #c9e3e5;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.footer-box a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid #47777d;
+    margin-top: 25px;
+    padding-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: #c9e3e5;
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 35px 6%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .role-card {
+        width: 100%;
+    }
+
+    .footer-container {
+        flex-direction: column;
+    }
+
+}

@@ -22,6 +22,9 @@
             Update patient information
         </p>
 
+        <input type="hidden" name="csrfToken"
+               value="${sessionScope.csrfToken}">
+
         <form action="/patients/update" method="post">
 
             <input type="hidden" name="patientId"

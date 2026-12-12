@@ -26,7 +26,12 @@ public class Patient {
     @Size(max = 15, message = "Phone cannot exceed 15 characters")
     private String phone;
 
-    // Getters and Setters
+    @Column(length = 255)
+    private String password;
+
+    private String photo;
+
+// Getters and Setters
 
     public Long getPatientId() {
         return patientId;
@@ -58,5 +63,21 @@ public class Patient {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }

@@ -44,7 +44,10 @@ public class Doctor {
     @NotBlank(message = "State is required")
     private String state;
 
+    private String photo;
 
+    @Column(length = 255)
+    private String password;
     // Getters and Setters
 
     public Long getDoctorId() {
@@ -127,4 +130,19 @@ public class Doctor {
         this.state = state;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
+    }
 }

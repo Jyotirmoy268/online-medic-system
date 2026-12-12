@@ -14,6 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import com.onlinemedic.system.entity.Doctor;
 import com.onlinemedic.system.service.DoctorService;
 
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
 @Controller
 public class DoctorController {
 
@@ -32,9 +37,11 @@ public class DoctorController {
     // Save doctor
     @PostMapping("/doctor/register")
     public String registerDoctor(
-            @Valid @ModelAttribute Doctor doctor,
+            @Valid @ModelAttribute("doctor") Doctor doctor,
             BindingResult result,
-            Model model) {
+            @RequestParam(defaultValue = "") String confirmPassword,
+            Model model,
+            RedirectAttributes redirectAttributes) {
 
         if (result.hasErrors()) {
 
@@ -47,6 +54,26 @@ public class DoctorController {
 
             return "doctor-register";
         }
+
+        String password = doctor.getPassword();
+
+        if (password == null || password.isBlank()
+                || password.length() < 8) {
+
+            model.addAttribute("passwordError",
+                    "Password must contain at least 8 characters!");
+
+            return "doctor-register";
+        }
+
+        if (!password.equals(confirmPassword)) {
+
+            model.addAttribute("confirmPasswordError",
+                    "Passwords do not match!");
+
+            return "doctor-register";
+        }
+
         if (doctorService.isEmailRegistered(doctor.getEmail())) {
 
             model.addAttribute("emailError",
@@ -54,9 +81,17 @@ public class DoctorController {
 
             return "doctor-register";
         }
+
+        doctor.setDoctorId(null);
+
         doctorService.saveDoctor(doctor);
 
-        return "redirect:/doctors";
+        redirectAttributes.addFlashAttribute(
+                "successMessage",
+                "Doctor registered successfully!"
+        );
+
+        return "redirect:/";
     }
 
     // Show all doctors
@@ -167,5 +202,46 @@ public class DoctorController {
         model.addAttribute("state", state);
 
         return "find-doctors";
+    }
+
+    //login
+    @GetMapping("/doctor/login")
+    public String showDoctorLoginPage() {
+
+        return "doctor-login";
+    }
+    @PostMapping("/doctor/login")
+    public String loginDoctor(
+            @RequestParam String email,
+            @RequestParam String password,
+            Model model,
+            HttpServletRequest request) {
+
+        Doctor doctor = doctorService.loginDoctor(
+                email.trim(), password
+        );
+
+        if (doctor == null) {
+
+            model.addAttribute("loginError",
+                    "Invalid email or password!");
+
+            model.addAttribute("email", email);
+
+            return "doctor-login";
+        }
+
+        HttpSession oldSession = request.getSession(false);
+
+        if (oldSession != null) {
+            oldSession.invalidate();
+        }
+
+        HttpSession session = request.getSession();
+
+        session.setAttribute("userId", doctor.getDoctorId());
+        session.setAttribute("role", "DOCTOR");
+
+        return "redirect:/doctor/dashboard";
     }
 }

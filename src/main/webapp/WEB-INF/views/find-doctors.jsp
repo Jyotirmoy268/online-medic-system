@@ -82,6 +82,14 @@
 
             <div class="doctor-result-card">
 
+                <c:if test="${not empty doctor.photo}">
+
+                    <img src="/doctor/photo/${doctor.doctorId}"
+                         class="profile-photo"
+                         alt="Doctor Photo">
+
+                </c:if>
+
                 <h2><c:out value="${doctor.name}"/></h2>
 
                 <p class="doctor-specialization">
